@@ -32,12 +32,12 @@ const QuoteFlow: React.FC = () => {
       <Breadcrumb
         items={[
           { label: 'Home', to: PATHS.home },
-          { label: 'Get a Quote' },
+          { label: 'Get Instant Quote' },
         ]}
       />
 
       <h1 className="mt-6 text-center text-3xl font-bold text-ink">
-        Get a Quote
+        Get Instant Quote
       </h1>
 
       <div className="mt-8">

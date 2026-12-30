@@ -14,7 +14,7 @@ const Logo: React.FC<LogoProps> = ({ className = '', markClassName = 'h-7' }) =>
   <Link
     to={PATHS.home}
     aria-label="BEE DIRECT home"
-    className={`inline-flex items-center gap-2.5 ${className}`}
+    className={`inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap ${className}`}
   >
     <BeeMark className={`${markClassName} w-auto shrink-0`} />
     <span className="font-bold tracking-tight">BEE DIRECT</span>

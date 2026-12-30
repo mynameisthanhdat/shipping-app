@@ -38,7 +38,7 @@ const Hero: React.FC = () => (
           Get Instant Quote
         </Link>
         <Link
-          to={PATHS.educationTracking}
+          to={PATHS.tracking}
           className="inline-flex items-center justify-center rounded-md border border-white px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-white/10"
         >
           Track a Shipment

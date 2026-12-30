@@ -93,7 +93,7 @@ const SameDayCourierServices: React.FC = () => {
                 <h3 className="mb-4 font-bold">{sameDay.tracking.heading}</h3>
                 <p>
                   {sameDay.tracking.paragraphs[0]}{' '}
-                  <TextLink to={PATHS.educationTracking}>{sameDay.tracking.linkLabel}</TextLink>.
+                  <TextLink to={PATHS.tracking}>{sameDay.tracking.linkLabel}</TextLink>.
                 </p>
               </div>
 
@@ -149,10 +149,10 @@ const SameDayCourierServices: React.FC = () => {
         </div>
       </div>
 
-      <section aria-label="Get a Quote" className="mt-12 border-t border-black/10 pt-10">
+      <section aria-label="Get Instant Quote" className="mt-12 border-t border-black/10 pt-10">
         <QuoteStepper currentIndex={0} completedCount={0} />
         <div className="mx-auto mt-12 max-w-4xl">
-          <PackageDetailsForm onSubmit={handleQuoteSubmit} submitLabel="Get a Quote" />
+          <PackageDetailsForm onSubmit={handleQuoteSubmit} submitLabel="Get Instant Quote" />
         </div>
       </section>
     </article>

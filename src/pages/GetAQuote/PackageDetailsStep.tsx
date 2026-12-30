@@ -20,7 +20,7 @@ const PackageDetailsStep: React.FC = () => {
       <PackageDetailsForm
         initialValue={draft.packageDetails}
         onSubmit={handleSubmit}
-        submitLabel="Get a Quote"
+        submitLabel="Get Instant Quote"
       />
 
       <div className="mt-12 border-t border-black/10 pt-10">

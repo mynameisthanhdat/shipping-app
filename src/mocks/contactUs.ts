@@ -71,7 +71,7 @@ export const CONTACT_US_CONTENT: ContactUsContent = {
     description:
       'Join BEE DIRECT Membership and unlock exclusive discounted rates, priority support, and faster processing on every shipment.',
     buttonLabel: 'Become a Member',
-    to: PATHS.openAccount,
+    to: PATHS.signUp,
   },
   rates: {
     heading: 'Get the Best Rates & Vouchers',

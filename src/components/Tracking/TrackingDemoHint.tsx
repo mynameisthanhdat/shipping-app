@@ -29,7 +29,7 @@ const TrackingDemoHint: React.FC<{ className?: string }> = ({ className = '' }) 
       {TRACKED_SHIPMENTS.map((shipment) => (
         <li key={shipment.consignmentNumber}>
           <Link
-            to={`${PATHS.educationTracking}/${shipment.consignmentNumber}`}
+            to={`${PATHS.tracking}/${shipment.consignmentNumber}`}
             className="inline-flex items-center gap-2 rounded-full border border-brand-deep/25 bg-white px-3.5 py-1.5 text-sm text-ink transition-colors hover:border-brand-deep hover:bg-brand/10"
           >
             <span className="font-bold">{shipment.consignmentNumber}</span>

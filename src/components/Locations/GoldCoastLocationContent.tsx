@@ -78,7 +78,7 @@ const GoldCoastLocationContent: React.FC = () => (
         </Link>
         {' — or '}
         <Link
-          to={PATHS.educationTracking}
+          to={PATHS.tracking}
           className="underline underline-offset-2 transition-colors hover:text-brand-deep"
         >
           track a shipment

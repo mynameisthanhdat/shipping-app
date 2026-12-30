@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { ITEM_TYPES, POSTCODES } from '../../mocks/quoteOptions';
+import { ITEM_TYPES } from '../../mocks/quoteOptions';
 import { FIELD_CLASS, FieldError, LABEL_CLASS, Radio, Select } from '../ui/fields';
+import PostcodeSelect from './PostcodeSelect';
 import {
   AddressType,
   ItemTypeId,
@@ -72,25 +73,19 @@ const PostcodeField: React.FC<PostcodeFieldProps> = ({
     <label htmlFor={id} className={LABEL_CLASS}>
       {label}
     </label>
-    <Select
+    <PostcodeSelect
       id={id}
       value={postcode}
-      placeholderShown={!postcode}
-      onChange={(event) => onPostcodeChange(event.target.value)}
-    >
-      <option value="">{placeholder}</option>
-      {POSTCODES.map((option) => (
-        <option key={option} value={option}>
-          {option}
-        </option>
-      ))}
-    </Select>
+      placeholder={placeholder}
+      onChange={onPostcodeChange}
+    />
     <FieldError message={error} />
 
-    <div className="mt-2 flex items-center gap-5">
+    <div className="mt-2.5 flex items-center gap-6">
       {ADDRESS_TYPES.map((type) => (
         <Radio
           key={type.id}
+          size="md"
           label={type.label}
           name={`${id}-address-type`}
           value={type.id}
@@ -118,7 +113,7 @@ export type PackageDetailsFormProps = {
 const PackageDetailsForm: React.FC<PackageDetailsFormProps> = ({
   initialValue,
   onSubmit,
-  submitLabel = 'Get a Quote',
+  submitLabel = 'Get Instant Quote',
   className = '',
 }) => {
   const [details, setDetails] = useState<PackageDetails>(
@@ -158,7 +153,7 @@ const PackageDetailsForm: React.FC<PackageDetailsFormProps> = ({
         <PostcodeField
           id="origin-postcode"
           label="Origin Postcode"
-          placeholder="e.g. 2000, SYDNEY"
+          placeholder="e.g. 2000, SYDNEY NSW"
           postcode={details.originPostcode}
           addressType={details.originAddressType}
           error={errors.originPostcode}
@@ -168,7 +163,7 @@ const PackageDetailsForm: React.FC<PackageDetailsFormProps> = ({
         <PostcodeField
           id="destination-postcode"
           label="Destination Postcode"
-          placeholder="e.g. 3000, MELBOURNE"
+          placeholder="e.g. 3000, MELBOURNE VIC"
           postcode={details.destinationPostcode}
           addressType={details.destinationAddressType}
           error={errors.destinationPostcode}

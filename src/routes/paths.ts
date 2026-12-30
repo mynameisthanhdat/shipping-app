@@ -8,7 +8,7 @@ export const PATHS = {
   education: EDUCATION,
   locations: LOCATIONS,
   compareRates: '/compare-rates',
-  openAccount: '/open-account',
+  signUp: '/sign-up',
   signIn: '/sign-in',
   quote: '/get-a-quote',
   pricing: '/pricing',
@@ -36,7 +36,7 @@ export const PATHS = {
   educationTransitWarranty: `${EDUCATION}/transit-warranty-options`,
   educationPackaging: `${EDUCATION}/packaging-requirements`,
   educationAccountEnquiries: `${EDUCATION}/account-enquiries`,
-  educationTracking: `${EDUCATION}/tracking`,
+  tracking: '/tracking',
 
   // Locations submenu paths
   locationsMelbourne: `${LOCATIONS}/melbourne`,
@@ -90,7 +90,7 @@ export const MAIN_NAV: NavItem[] = [
       { label: 'Transit Warranty Options', to: PATHS.educationTransitWarranty },
       { label: 'Packaging Requirements', to: PATHS.educationPackaging },
       { label: 'Account Enquiries', to: PATHS.educationAccountEnquiries },
-      { label: 'Tracking', to: PATHS.educationTracking },
+      { label: 'Tracking', to: PATHS.tracking },
       { label: 'Blog', to: PATHS.educationBlog },
     ],
   },
@@ -115,8 +115,8 @@ export const MAIN_NAV: NavItem[] = [
 ];
 
 export const FOOTER_SERVICES: NavItem[] = [
-  { label: 'Track Shipment', to: PATHS.educationTracking },
-  { label: 'Get a Quote', to: PATHS.quote },
+  { label: 'Track Shipment', to: PATHS.tracking },
+  { label: 'Get Instant Quote', to: PATHS.quote },
   { label: 'Courier Network', to: PATHS.couriers },
 ];
 

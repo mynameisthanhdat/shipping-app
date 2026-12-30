@@ -39,7 +39,7 @@ export const COURIERS_CONTENT: CouriersContent = {
         {
           text: 'For the best courier service in Australia and internationally, trust BEE DIRECT. We work with the leading freight companies, couriers and shipping providers and pass along the cheapest quotes to our ',
         },
-        { text: 'BEE DIRECT members', to: PATHS.openAccount },
+        { text: 'BEE DIRECT members', to: PATHS.signUp },
         { text: '.' },
       ],
       [
@@ -78,11 +78,11 @@ export const COURIERS_CONTENT: CouriersContent = {
         {
           text: 'Don’t forget, for the cheapest courier services and international shipping, you can ',
         },
-        { text: 'become a BEE DIRECT Member', to: PATHS.openAccount },
+        { text: 'become a BEE DIRECT Member', to: PATHS.signUp },
         {
           text: ' and save big instantly. It’s free and online approval is instant, so you can book with confidence right away. ',
         },
-        { text: 'Join us today and save now!', to: PATHS.openAccount },
+        { text: 'Join us today and save now!', to: PATHS.signUp },
       ],
     ],
   },

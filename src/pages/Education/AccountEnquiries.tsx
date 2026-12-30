@@ -15,7 +15,7 @@ const AccountEnquiries: React.FC = () => {
   const navigate = useNavigate();
 
   const handleSubmit = (accountSignup: AccountSignupDetails) =>
-    navigate(PATHS.openAccount, { state: { accountSignup } });
+    navigate(PATHS.signUp, { state: { accountSignup } });
 
   return (
     <div className="flex min-h-full flex-1 flex-col">

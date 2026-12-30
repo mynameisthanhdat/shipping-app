@@ -21,11 +21,18 @@ export type FieldLabelProps = {
   children: React.ReactNode;
 };
 
-/** The asterisk is brand-coloured so it reads as a marker, not part of the word. */
+export const RequiredMark: React.FC = () => (
+  <span className="text-red-600" aria-hidden="true">
+    {' '}
+    *
+  </span>
+);
+
+/** The asterisk is red so it reads clearly as a required-field marker. */
 export const FieldLabel: React.FC<FieldLabelProps> = ({ htmlFor, required, children }) => (
   <label htmlFor={htmlFor} className="mb-2 block text-sm font-semibold text-ink">
     {children}
-    {required && <span className="text-brand-deep"> *</span>}
+    {required && <RequiredMark />}
   </label>
 );
 
@@ -79,26 +86,44 @@ export type CheckboxProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, 't
 };
 
 export const Checkbox: React.FC<CheckboxProps> = ({ label, className = '', ...rest }) => (
-  <label className={`flex items-start gap-2.5 text-sm text-ink ${className}`}>
+  <label className={`flex cursor-pointer items-start gap-2.5 text-sm text-ink ${className}`}>
     <input
       {...rest}
       type="checkbox"
-      className="mt-0.5 h-4 w-4 shrink-0 rounded accent-ink"
+      className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded accent-brand-dark"
     />
     <span>{label}</span>
   </label>
 );
 
-export type RadioProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type'> & {
+export type RadioProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type' | 'size'> & {
   label: React.ReactNode;
+  size?: 'sm' | 'md';
 };
 
-export const Radio: React.FC<RadioProps> = ({ label, className = '', ...rest }) => (
-  <label className={`flex cursor-pointer items-center gap-2 text-sm text-ink ${className}`}>
-    <input {...rest} type="radio" className="h-3 w-3 shrink-0 accent-ink" />
-    <span>{label}</span>
-  </label>
-);
+export const Radio: React.FC<RadioProps> = ({
+  label,
+  size = 'sm',
+  className = '',
+  ...rest
+}) => {
+  const isMd = size === 'md';
+
+  return (
+    <label
+      className={`flex cursor-pointer items-center gap-2 text-ink ${
+        isMd ? 'text-base font-medium' : 'text-sm'
+      } ${className}`}
+    >
+      <input
+        {...rest}
+        type="radio"
+        className={`${isMd ? 'h-4 w-4' : 'h-3.5 w-3.5'} shrink-0 cursor-pointer accent-brand-dark`}
+      />
+      <span>{label}</span>
+    </label>
+  );
+};
 
 export type SelectProps = React.SelectHTMLAttributes<HTMLSelectElement> & {
   /** Dims the text while the placeholder option is the one showing. */

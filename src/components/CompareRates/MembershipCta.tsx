@@ -14,7 +14,7 @@ const MembershipCta: React.FC = () => (
     </p>
 
     <Link
-      to={PATHS.openAccount}
+      to={PATHS.signUp}
       className="mt-8 inline-block rounded bg-brand px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-brand-hover"
     >
       Become a Member

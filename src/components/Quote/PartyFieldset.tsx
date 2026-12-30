@@ -2,7 +2,7 @@ import React from 'react';
 import { STREET_TYPES } from '../../mocks/collectionOptions';
 import { PartyDetails, PartyFieldName } from '../../types/quote';
 import { PartyFieldConfig } from './collectionFields';
-import { FIELD_CLASS, FieldError, SECTION_TITLE, Select } from '../ui/fields';
+import { FIELD_CLASS, FieldError, RequiredMark, SECTION_TITLE, Select } from '../ui/fields';
 
 export type PartyFieldsetProps = {
   title: string;
@@ -43,7 +43,7 @@ const PartyFieldset: React.FC<PartyFieldsetProps> = ({
               className="mb-1.5 block text-sm font-bold text-ink md:mb-0 md:self-center"
             >
               {field.label}
-              {field.required && '*'}
+              {field.required && <RequiredMark />}
             </label>
 
             <div>

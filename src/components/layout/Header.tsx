@@ -1,22 +1,24 @@
 import React, { useCallback, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { ACCOUNT_SIGNUP_LINK, MAIN_NAV, NavItem, PATHS } from '../../routes/paths';
+import { MAIN_NAV, NavItem, PATHS } from '../../routes/paths';
 import Logo from './Logo';
 import MobileNav from './MobileNav';
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-  `text-sm transition-colors hover:text-brand-deep ${isActive ? 'text-brand-deep' : 'text-ink'}`;
+  `whitespace-nowrap text-[13px] font-medium transition-colors hover:text-brand-deep xl:text-sm ${
+    isActive ? 'text-brand-deep' : 'text-ink'
+  }`;
 
 const ChevronDown: React.FC<{ open: boolean }> = ({ open }) => (
   <svg
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth={2.5}
+    strokeWidth={2.25}
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden="true"
-    className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
+    className={`h-3.5 w-3.5 shrink-0 transition-transform duration-200 ${
       open ? '-rotate-180' : ''
     }`}
   >
@@ -47,7 +49,7 @@ const NavDropdown: React.FC<{ item: NavItem }> = ({ item }) => {
         aria-expanded={open}
         onClick={() => setOpen(false)}
         className={({ isActive }) =>
-          `inline-flex items-center gap-1.5 ${navLinkClass({ isActive })}`
+          `inline-flex items-center gap-1 ${navLinkClass({ isActive })}`
         }
       >
         {item.label}
@@ -101,11 +103,14 @@ const Header: React.FC = () => {
   const closeMenu = useCallback(() => setMenuOpen(false), []);
 
   return (
-    <header className="bg-white">
-      <div className="mx-auto flex h-[84px] max-w-container items-center gap-8 px-6">
-        <Logo className="text-xl text-ink" />
+    <header className="border-b border-black/5 bg-white">
+      <div className="mx-auto flex h-[80px] max-w-container items-center justify-between gap-4 px-6 xl:gap-6">
+        <Logo
+          className="shrink-0 whitespace-nowrap text-lg text-ink xl:text-xl"
+          markClassName="h-6 xl:h-7"
+        />
 
-        <nav className="hidden flex-1 items-center gap-8 lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-4 lg:flex xl:gap-6">
           {MAIN_NAV.map((item) =>
             item.children?.length ? (
               <NavDropdown key={item.to} item={item} />
@@ -117,24 +122,25 @@ const Header: React.FC = () => {
           )}
         </nav>
 
-        <div className="ml-auto flex items-center gap-3 sm:gap-6">
+        <div className="flex shrink-0 items-center gap-3 xl:gap-4">
           <NavLink
-            to={ACCOUNT_SIGNUP_LINK}
-            className="hidden text-sm text-ink transition-colors hover:text-brand-deep md:block"
+            to={PATHS.signUp}
+            className="hidden whitespace-nowrap text-[13px] font-medium text-ink transition-colors hover:text-brand-deep md:block xl:text-sm"
           >
-            Open account
+            Create account
           </NavLink>
+          <span aria-hidden="true" className="hidden h-4 w-px bg-black/15 md:block" />
           <NavLink
             to={PATHS.signIn}
-            className="hidden text-sm text-ink transition-colors hover:text-brand-deep md:block"
+            className="hidden whitespace-nowrap text-[13px] font-medium text-ink transition-colors hover:text-brand-deep md:block xl:text-sm"
           >
             Sign in
           </NavLink>
           <Link
             to={PATHS.quote}
-            className="rounded bg-brand px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-brand-hover"
+            className="whitespace-nowrap rounded-md bg-brand px-3.5 py-2 text-[13px] font-semibold text-ink transition-colors hover:bg-brand-hover sm:px-4 sm:py-2.5 xl:text-sm"
           >
-            Get a Quote
+            Get Instant Quote
           </Link>
 
           <button

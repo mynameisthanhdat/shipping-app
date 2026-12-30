@@ -29,12 +29,12 @@ const Darwin: React.FC = () => {
         ]}
       />
 
-      <section aria-label="Get a Quote" className="mt-10">
+      <section aria-label="Get Instant Quote" className="mt-10">
         <QuoteStepper currentIndex={0} completedCount={0} />
         <div className="mx-auto mt-12 max-w-4xl">
           <PackageDetailsForm
             onSubmit={handleQuoteSubmit}
-            submitLabel="Get a Quote"
+            submitLabel="Get Instant Quote"
           />
         </div>
       </section>

@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { DANGEROUS_GOODS } from '../../mocks/collectionOptions';
 import { PATHS } from '../../routes/paths';
-import { Checkbox, FieldError } from '../ui/fields';
+import { Checkbox, FieldError, RequiredMark } from '../ui/fields';
 
 const WarningIcon: React.FC = () => (
   <svg
@@ -86,7 +86,12 @@ const DangerousGoodsNotice: React.FC<DangerousGoodsNoticeProps> = ({
 
     <div className="mt-5 border-t border-danger-border pt-5">
       <Checkbox
-        label="I confirm my shipment does not contain any of the items listed above.*"
+        label={
+          <>
+            I confirm my shipment does not contain any of the items listed above.
+            <RequiredMark />
+          </>
+        }
         checked={accepted}
         onChange={(event) => onAcceptedChange(event.target.checked)}
       />

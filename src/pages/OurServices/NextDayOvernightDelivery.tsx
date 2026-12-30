@@ -76,7 +76,7 @@ const NextDayOvernightDelivery: React.FC = () => {
               </p>
               <p>
                 {nextDay.savings.memberDiscount.prefix}{' '}
-                <TextLink to={PATHS.openAccount}>
+                <TextLink to={PATHS.signUp}>
                   {nextDay.savings.memberDiscount.linkLabel}
                 </TextLink>
                 , {nextDay.savings.memberDiscount.suffix}
@@ -91,10 +91,10 @@ const NextDayOvernightDelivery: React.FC = () => {
         </div>
       </div>
 
-      <section aria-label="Get a Quote" className="mt-12 border-t border-black/10 pt-10">
+      <section aria-label="Get Instant Quote" className="mt-12 border-t border-black/10 pt-10">
         <QuoteStepper currentIndex={0} completedCount={0} />
         <div className="mx-auto mt-12 max-w-4xl">
-          <PackageDetailsForm onSubmit={handleQuoteSubmit} submitLabel="Get a Quote" />
+          <PackageDetailsForm onSubmit={handleQuoteSubmit} submitLabel="Get Instant Quote" />
         </div>
       </section>
     </article>

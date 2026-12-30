@@ -61,6 +61,17 @@ export type PartyFieldName =
 /** Partial because the field set differs per role; see collectionFields.ts. */
 export type PartyDetails = Partial<Record<PartyFieldName, string>>;
 
+/** Uploaded package photo held in the step 3 wizard draft. */
+export type PackageImage = {
+  id: string;
+  name: string;
+  size: number;
+  previewUrl: string;
+  file?: File;
+};
+
+export const MAX_PACKAGE_IMAGES = 5;
+
 /** Step 3 — collection details, addresses and handling instructions. */
 export type CollectionDetails = {
   /** The declaration itself — the shipment carries none of the listed goods. */
@@ -75,6 +86,7 @@ export type CollectionDetails = {
   authorityToLeave: boolean;
   authorityToLeaveLocation: string;
   deliveryInstructions: string;
+  packageImages: PackageImage[];
 };
 
 export const createCollectionDetails = (): CollectionDetails => ({
@@ -89,6 +101,7 @@ export const createCollectionDetails = (): CollectionDetails => ({
   authorityToLeave: true,
   authorityToLeaveLocation: '',
   deliveryInstructions: '',
+  packageImages: [],
 });
 
 /** Step 2 — one courier option returned for the shipment. */

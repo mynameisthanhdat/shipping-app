@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ACCOUNT_SIGNUP_LINK, MAIN_NAV, PATHS } from '../../routes/paths';
+import { MAIN_NAV, PATHS } from '../../routes/paths';
 
 const FOCUSABLE = 'a[href], button:not([disabled])';
 
@@ -183,8 +183,8 @@ const MobileNav: React.FC<MobileNavProps> = ({ open, onClose }) => {
         </nav>
 
         <div className="space-y-1 border-t border-black/10 px-3 py-4">
-          <NavLink to={ACCOUNT_SIGNUP_LINK} className={linkClass}>
-            Open account
+          <NavLink to={PATHS.signUp} className={linkClass}>
+            Create account
           </NavLink>
           <NavLink to={PATHS.signIn} className={linkClass}>
             Sign in
@@ -193,7 +193,7 @@ const MobileNav: React.FC<MobileNavProps> = ({ open, onClose }) => {
             to={PATHS.quote}
             className="mt-2 block rounded-md bg-brand px-3 py-3 text-center text-sm font-bold text-ink transition-colors hover:bg-brand-hover"
           >
-            Get a Quote
+            Get Instant Quote
           </Link>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import {
   CollectionDetails,
+  MAX_PACKAGE_IMAGES,
   PartyFieldName,
   PartyRole,
   PartySide,
@@ -108,6 +109,14 @@ export const isCollectionDetailsComplete = (details: CollectionDetails): boolean
   if (!details.dangerousGoodsAccepted) return false;
   if (!details.productDescription.trim()) return false;
   if (!details.collectionDate) return false;
+  if (!details.pickupInstructions.trim()) return false;
+  if (!details.deliveryInstructions.trim()) return false;
+  if (
+    details.packageImages.length === 0 ||
+    details.packageImages.length > MAX_PACKAGE_IMAGES
+  ) {
+    return false;
+  }
 
   const sides: PartySide[] = ['collectFrom', 'deliveryTo'];
 

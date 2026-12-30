@@ -15,13 +15,13 @@ import ParcelDelivery from '../pages/OurServices/ParcelDelivery';
 import PalletTransportServices from '../pages/OurServices/PalletTransportServices';
 import CarbonNeutralDelivery from '../pages/OurServices/CarbonNeutralDelivery';
 import Testimonials from '../pages/Education/Testimonials';
-import Tracking from '../pages/Education/Tracking';
-import TrackingDetail from '../pages/Education/TrackingDetail';
+import Tracking from '../pages/Tracking';
+import TrackingDetail from '../pages/TrackingDetail';
 import TransitWarranty from '../pages/Education/TransitWarranty';
 import PackagingRequirements from '../pages/Education/PackagingRequirements';
 import AccountEnquiries from '../pages/Education/AccountEnquiries';
 import CompareRates from '../pages/CompareRates';
-import OpenAccount from '../pages/OpenAccount';
+import SignUp from '../pages/SignUp';
 import SignIn from '../pages/SignIn';
 import ForgotPassword from '../pages/ForgotPassword';
 import Faqs from '../pages/Education/Faqs';
@@ -74,7 +74,6 @@ const REAL_PAGES: Record<string, React.ReactElement> = {
   [PATHS.servicesCarbonNeutral]: <CarbonNeutralDelivery />,
   [PATHS.education]: <Education />,
   [PATHS.educationTestimonials]: <Testimonials />,
-  [PATHS.educationTracking]: <Tracking />,
   [PATHS.educationTransitWarranty]: <TransitWarranty />,
   [PATHS.educationPackaging]: <PackagingRequirements />,
   [PATHS.educationAccountEnquiries]: <AccountEnquiries />,
@@ -91,8 +90,6 @@ const REAL_PAGES: Record<string, React.ReactElement> = {
   [PATHS.locationsSydney]: <Sydney />,
   [PATHS.locationsMelbourne]: <Melbourne />,
   [PATHS.compareRates]: <CompareRates />,
-  [PATHS.openAccount]: <OpenAccount />,
-  [PATHS.signIn]: <SignIn />,
   [PATHS.forgotPassword]: <ForgotPassword />,
   [PATHS.educationFaqs]: <Faqs />,
   [PATHS.educationBlog]: <Blog />,
@@ -116,7 +113,13 @@ const quoteRoute: RouteObject = {
 };
 
 /** Paths owned by a real page or route, so they never fall through to a mock. */
-const EXPLICIT_PATHS = new Set<string>([...Object.keys(REAL_PAGES), PATHS.quote]);
+const EXPLICIT_PATHS = new Set<string>([
+  ...Object.keys(REAL_PAGES),
+  PATHS.quote,
+  PATHS.signUp,
+  PATHS.signIn,
+  PATHS.tracking,
+]);
 
 /**
  * Remaining routes: reuse the nav lists so each page just renders its own
@@ -127,8 +130,6 @@ const MOCK_PAGES = flattenNav([
   ...FOOTER_SERVICES,
   ...FOOTER_CONTACT,
   ...LOCATION_DETAIL_PAGES,
-  { label: 'Open account', to: PATHS.openAccount },
-  { label: 'Sign in', to: PATHS.signIn },
   { label: 'Terms & Conditions', to: PATHS.terms },
 ]).filter(
   (page, index, all) =>
@@ -137,6 +138,22 @@ const MOCK_PAGES = flattenNav([
 );
 
 export const routes: RouteObject[] = [
+  {
+    path: PATHS.signUp,
+    element: <SignUp />,
+  },
+  {
+    path: PATHS.signIn,
+    element: <SignIn />,
+  },
+  {
+    path: PATHS.tracking,
+    element: <Tracking />,
+  },
+  {
+    path: `${PATHS.tracking}/:consignmentNumber`,
+    element: <TrackingDetail />,
+  },
   {
     path: PATHS.home,
     element: <MainLayout />,
@@ -152,10 +169,6 @@ export const routes: RouteObject[] = [
       {
         path: `${PATHS.educationBlog.replace(/^\//, '')}/:slug`,
         element: <BlogDetail />,
-      },
-      {
-        path: `${PATHS.educationTracking.replace(/^\//, '')}/:consignmentNumber`,
-        element: <TrackingDetail />,
       },
       {
         path: `${PATHS.educationTransitWarranty.replace(/^\//, '')}/:slug`,

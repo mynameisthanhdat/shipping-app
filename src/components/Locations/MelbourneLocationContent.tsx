@@ -62,7 +62,7 @@ const MelbourneLocationContent: React.FC = () => (
             Whether it&apos;s a business shipment on the clock or a personal parcel,
             you&apos;re never left wondering.{' '}
             <Link
-              to={PATHS.educationTracking}
+              to={PATHS.tracking}
               className="underline underline-offset-2 transition-colors hover:text-brand-deep"
             >
               Track a shipment
@@ -120,7 +120,7 @@ const MelbourneLocationContent: React.FC = () => (
         <li>
           Step 3 — Track it: Follow your shipment on our{' '}
           <Link
-            to={PATHS.educationTracking}
+            to={PATHS.tracking}
             className="underline underline-offset-2 transition-colors hover:text-brand-deep"
           >
             tracking page

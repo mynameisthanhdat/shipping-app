@@ -50,12 +50,12 @@ const Locations: React.FC = () => {
         </p>
       </div>
 
-      <section aria-label="Get a Quote" className="mt-12 border-t border-black/10 pt-10">
+      <section aria-label="Get Instant Quote" className="mt-12 border-t border-black/10 pt-10">
         <QuoteStepper currentIndex={0} completedCount={0} />
         <div className="mx-auto mt-12 max-w-4xl">
           <PackageDetailsForm
             onSubmit={handleQuoteSubmit}
-            submitLabel="Get a Quote"
+            submitLabel="Get Instant Quote"
           />
         </div>
       </section>

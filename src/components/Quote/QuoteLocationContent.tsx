@@ -69,7 +69,7 @@ const QuoteLocationContent: React.FC<QuoteLocationContentProps> = ({ city = 'Mel
           <h3 className={BODY}>Know Where Your Parcel Is, Always</h3>
           <p className={BODY}>
             {`Once it's picked up, you'll get tracking updates the whole way through. Whether it's a business shipment on the clock or a personal parcel, you're never left wondering. `}
-            <Link to={PATHS.educationTracking} className={LINK}>
+            <Link to={PATHS.tracking} className={LINK}>
               Track a shipment
             </Link>
             .
@@ -113,7 +113,7 @@ const QuoteLocationContent: React.FC<QuoteLocationContentProps> = ({ city = 'Mel
         </li>
         <li className={BODY}>
           {'Step 3 — Track it: Follow your shipment on our '}
-          <Link to={PATHS.educationTracking} className={LINK}>
+          <Link to={PATHS.tracking} className={LINK}>
             tracking page
           </Link>
           {' right through to confirmed delivery.'}

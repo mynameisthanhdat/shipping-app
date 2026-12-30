@@ -29,7 +29,7 @@ const PerthLocationContent: React.FC = () => (
         companies including Couriers Please, TNT, Toll Priority, Direct Couriers, Allied
         Express, and more. Plus, our BEE DIRECT members can save even more — you can{' '}
         <Link
-          to={PATHS.openAccount}
+          to={PATHS.signUp}
           className="underline underline-offset-2 transition-colors hover:text-brand-deep"
         >
           sign up for a free account here
@@ -93,7 +93,7 @@ const PerthLocationContent: React.FC = () => (
         Don&apos;t forget: BEE DIRECT members save the most, so if you ship often but
         haven&apos;t signed up yet,{' '}
         <Link
-          to={PATHS.openAccount}
+          to={PATHS.signUp}
           className="underline underline-offset-2 transition-colors hover:text-brand-deep"
         >
           become a BEE DIRECT Member now
